@@ -1,0 +1,5 @@
+{
+  "name": "Quran MP3",
+  "description": "A comprehensive Quran MP3 player with multiple reciters, favorites, and custom playlists.",
+  "requestFramePermissions": []
+}

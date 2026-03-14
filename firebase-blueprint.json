@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Favorite": {
+      "title": "Favorite",
+      "description": "User's favorite surahs",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "surahId": { "type": "integer" },
+        "reciterId": { "type": "integer" },
+        "createdAt": { "type": "integer" }
+      },
+      "required": ["userId", "surahId", "reciterId"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "User's custom playlists",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "userId": { "type": "string" },
+        "surahIds": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "reciterId": { "type": "integer" },
+        "createdAt": { "type": "integer" }
+      },
+      "required": ["name", "userId", "surahIds"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/users/{userId}/favorites/{favoriteId}": {
+      "schema": "Favorite",
+      "description": "User's favorite surahs"
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": "Playlist",
+      "description": "User's custom playlists"
+    }
+  }
+}
